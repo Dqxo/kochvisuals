@@ -1,0 +1,3 @@
+Lege hier dein Showreel als showreel.mp4 ab (Querformat, ohne Ton, 10 bis 20 Sekunden, 1280x720, H.264, möglichst unter 10 MB).
+Es erscheint dann automatisch im Glas-Logo und bei der Kamerafahrt.
+Das Video ist nur auf der veröffentlichten Webseite oder über einen lokalen Server sichtbar, nicht beim Doppelklick auf index.html.

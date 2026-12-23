@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ablauf – KochVisuals</title>
+<meta name="description" content="So läuft ein Videoprojekt mit KochVisuals ab, vom Kennenlernen bis zur Übergabe.">
+<meta name="theme-color" content="#040822">
+<link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+<link rel="preload" href="schriften/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>{const h=document.documentElement.classList;let k=1;try{k=localStorage.getItem('kv-klar')!=='false'}catch{}if(k)h.add('klar','ruhig');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.add('ruhig','still');
+try{if(!h.contains('still')&&!sessionStorage.getItem('kv-da')&&'ablauf'!=='spiel')h.add('laden')}catch{}}
+try{const n=sessionStorage.getItem('kv-go');if(n!==null){sessionStorage.removeItem('kv-go');if(!document.documentElement.classList.contains('ruhig'))document.documentElement.classList.add('covered')}}catch{}</script>
+</head>
+<body>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="ld" id="ld"><div class="ld-in"><div class="ld-t" aria-hidden="true"><p>Licht an.</p><p>Kamera läuft.</p><p>Jetzt fehlt nur noch …</p></div><div class="ld-bar"><i></i></div><div class="ld-z" aria-hidden="true">0 %</div><div class="ld-du" aria-hidden="true">du.</div><div class="ld-b"><button id="ldklar">Lieber ruhig und gross? Zur klaren Ansicht</button><button id="ldskip">Überspringen</button></div></div></div>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header id="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="lg" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#17e2ff"/><stop offset=".5" stop-color="#1767ff"/><stop offset="1" stop-color="#6b2be6"/></linearGradient></defs><path fill="url(#lg)" d="M84 8A74 74 0 1 0 88 156L53 82 88 11Q89 8 84 8ZM123 55 142 47Q145 47 146 50A74 74 0 0 1 104 152Q102 153 101 151L89 126 118 59Q119 56 123 55Z"/></svg>KochVisuals</a>
+  <a href="index.html#referenzen">Referenzen</a><a href="leistungen.html">Leistungen</a><a href="ueber-mich.html">Über mich</a><div class="modus" role="group" aria-label="Ansicht wählen"><button type="button" data-m="klar"><b>Klar</b></button><a href="karte.html"><b>Karte</b></a><button type="button" data-m="wild"><b>Wild</b></button></div><a class="pill" href="kontakt.html"><span>Kontakt</span></a>
+  <button class="menu-btn" id="menuauf" aria-expanded="false" aria-controls="menu"><span>Menü</span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Menü"><button id="menuzu">Schliessen</button><a href="index.html">Start</a><a href="karte.html">Karte</a><a href="index.html#referenzen">Referenzen</a><a href="leistungen.html">Leistungen</a><a href="ueber-mich.html">Über mich</a><a href="kontakt.html">Kontakt</a></nav>
+<main id="inhalt">
+<section class="walk" id="walk" data-dark><div class="stage"><div class="strip" id="strip"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" x2="1000" y1="0" y2="0"><stop stop-color="#17e2ff"/><stop offset=".5" stop-color="#4b8dff"/><stop offset="1" stop-color="#a06bff"/></linearGradient></defs><path id="beamline" pathLength="1" stroke-dasharray="1 1" d="M-5 52C60 52 90 40 150 44S250 62 330 54 440 34 520 42 640 62 720 52 860 32 1010 44"/></svg>
+<div class="step"><h1>1. Kennen&shy;lernen</h1><p>Wir sprechen über dein Unternehmen, deine Ziele und deine Wünsche.</p></div><div class="step"><h2>2. Idee und Planung</h2><p>Ich entwickle ein passendes Konzept. Wir stimmen Aufwand, Ablauf und Preis ab.</p></div><div class="step"><h2>3. Dreh vor Ort</h2><p>Ich filme bei dir und führe durch den vorbereiteten Ablauf.</p></div><div class="step"><h2>4. Schnitt und Übergabe</h2><p>Ich bearbeite das Material, stimme das Feedback mit dir ab und liefere die vereinbarten Formate.</p></div>
+</div></div></section>
+<section class="faq plain"><h2>Häufige Fragen</h2><div><details><summary>Was kostet ein Video?</summary><p>Der Preis richtet sich nach Konzept, Drehaufwand, Nachbearbeitung und gewünschten Formaten. Nach einem ersten Austausch erhältst du eine transparente, individuelle Offerte.</p></details>
+    <details><summary>Muss ich schon eine Videoidee haben?</summary><p>Nein. Ich entwickle passende Ideen anhand deines Unternehmens, deiner Zielgruppe und deines Ziels.</p></details>
+    <details><summary>Baust du auch Webseiten?</summary><p>Ja. Ich gestalte und baue deine Webseite und übernehme auf Wunsch das Hosting.</p></details>
+    <details><summary>Muss ich selbst vor die Kamera?</summary><p>Nein. Wir wählen ein Format, das zu deinem Unternehmen und zu den beteiligten Personen passt. Persönliche Auftritte sind eine Möglichkeit, aber keine Voraussetzung.</p></details>
+    <details><summary>Kannst du vorhandenes Material bearbeiten?</summary><p>Ja. Den Umfang stimmen wir anhand des vorhandenen Materials und des gewünschten Ergebnisses ab.</p></details>
+    <details><summary>Sind regelmässige Zusammenarbeiten möglich?</summary><p>Ja. Einzelprojekte und regelmässige Content-Produktionen sind beide möglich.</p></details>
+    <details><summary>Wo finden Drehs statt?</summary><p>Drehs bei dir vor Ort sind nach Absprache möglich. Standort, Anfahrt und allfällige Reisekosten klären wir in der Offerte.</p></details></div></section>
+</main>
+<a class="next" href="kontakt.html" data-form="8" data-dark><span>Weiter</span><b>Kontakt</b></a>
+<footer class="foot" data-dark><span>© 2026 KochVisuals, Nico Koch</span><a href="ablauf.html">Ablauf und Fragen</a><a href="idee.html">Videoidee</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script>window.SEITE='ablauf'</script>
+<script src="skript.js"></script>
+</body>
+</html>
