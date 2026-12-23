@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der perfekte Schnitt – KochVisuals</title>
+<meta name="description" content="Ein kleines Spiel.">
+<meta name="theme-color" content="#040822">
+<link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+<link rel="preload" href="schriften/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>{const h=document.documentElement.classList;let k=1;try{k=localStorage.getItem('kv-klar')!=='false'}catch{}if(k)h.add('klar','ruhig');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.add('ruhig','still');
+try{if(!h.contains('still')&&!sessionStorage.getItem('kv-da')&&'spiel'!=='spiel')h.add('laden')}catch{}}
+try{const n=sessionStorage.getItem('kv-go');if(n!==null){sessionStorage.removeItem('kv-go');if(!document.documentElement.classList.contains('ruhig'))document.documentElement.classList.add('covered')}}catch{}</script>
+</head>
+<body>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="ld" id="ld"><div class="ld-in"><div class="ld-t" aria-hidden="true"><p>Licht an.</p><p>Kamera läuft.</p><p>Jetzt fehlt nur noch …</p></div><div class="ld-bar"><i></i></div><div class="ld-z" aria-hidden="true">0 %</div><div class="ld-du" aria-hidden="true">du.</div><div class="ld-b"><button id="ldklar">Lieber ruhig und gross? Zur klaren Ansicht</button><button id="ldskip">Überspringen</button></div></div></div>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header id="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="lg" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#17e2ff"/><stop offset=".5" stop-color="#1767ff"/><stop offset="1" stop-color="#6b2be6"/></linearGradient></defs><path fill="url(#lg)" d="M84 8A74 74 0 1 0 88 156L53 82 88 11Q89 8 84 8ZM123 55 142 47Q145 47 146 50A74 74 0 0 1 104 152Q102 153 101 151L89 126 118 59Q119 56 123 55Z"/></svg>KochVisuals</a>
+  <a href="index.html#referenzen">Referenzen</a><a href="leistungen.html">Leistungen</a><a href="ueber-mich.html">Über mich</a><div class="modus" role="group" aria-label="Ansicht wählen"><button type="button" data-m="klar"><b>Klar</b></button><a href="karte.html"><b>Karte</b></a><button type="button" data-m="wild"><b>Wild</b></button></div><a class="pill" href="kontakt.html"><span>Kontakt</span></a>
+  <button class="menu-btn" id="menuauf" aria-expanded="false" aria-controls="menu"><span>Menü</span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Menü"><button id="menuzu">Schliessen</button><a href="index.html">Start</a><a href="karte.html">Karte</a><a href="index.html#referenzen">Referenzen</a><a href="leistungen.html">Leistungen</a><a href="ueber-mich.html">Über mich</a><a href="kontakt.html">Kontakt</a></nav>
+<main id="inhalt">
+<style>
+.game{color:#fff;min-height:100vh;min-height:100svh;padding:110px var(--pad) 90px;display:flex;flex-direction:column;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.game h1{font-size:clamp(2.7rem,min(8.6vw,14vh),8rem);font-weight:900;max-width:9ch}
+.game p{margin-top:18px;font-size:1.2rem;min-height:3.2em}
+.trk{position:relative;height:clamp(110px,20vh,180px);margin:26px 0;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 2.5%),#0a1650}
+.trk .a,.trk .b{position:absolute;inset:0 auto 0 0;background:linear-gradient(100deg,#17e2ff,#1767ff)}.trk .b{inset:0 0 0 auto;background:linear-gradient(100deg,#6b2be6,#9a5bff)}
+.trk .a,.trk .b{transition:width .5s var(--ease)}
+.trk .ph{position:absolute;inset:0 auto 0 0;width:4px;margin-left:-2px;background:#fff}
+.trk .ph::before{content:"";position:absolute;left:-8px;top:0;border:10px solid transparent;border-top:14px solid #fff;border-bottom:0}
+.gbar{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;font-size:1.15rem;font-weight:650}
+</style>
+<section class="game" id="game" data-dark><h1>Der perfekte Schnitt</h1><p id="msg" role="status">Triff mit dem Abspielkopf genau die Stelle, an der die beiden Clips zusammenkommen. Acht Schnitte, jeder etwas schneller.</p>
+<div class="trk" id="trk"><div class="a" id="ga" style="width:62%"></div><div class="b" id="gb" style="width:38%"></div><div class="ph" id="ph" style="left:8%"></div></div>
+<div class="gbar"><button class="btn" id="cut">Start</button><span id="info"></span></div></section>
+<script>{
+const g=i=>document.getElementById(i);let run=false,round=0,sum=0,target=62,t0=0,dur=2400,pos=8,wait=false;
+let best=null;try{best=JSON.parse(localStorage.getItem('kv-best'))}catch{}
+const info=()=>g('info').textContent=(run?`Schnitt ${round} von 8, bisher ${sum} Frames daneben`:'')+(best!==null&&!run?`Bestwert: ${best} Frames daneben`:'');
+const start=()=>{round++;target=22+Math.random()*62;g('ga').style.width=target+'%';g('gb').style.width=100-target+'%';dur=2300-round*150;wait=false;t0=performance.now()+(round>1?250:0);g('cut').textContent='Schnitt';info()};
+const loop=n=>{if(!run)return;if(!wait){const k=Math.max(0,(n-t0)/dur),m=k%2;pos=(m<1?m:2-m)*100;g('ph').style.left=pos+'%'}requestAnimationFrame(loop)};
+const press=()=>{if(!run){run=true;round=0;sum=0;g('msg').textContent='Leertaste, Klick oder Antippen zum Schneiden.';start();requestAnimationFrame(loop);return}
+ if(wait||performance.now()<t0+120)return;wait=true;const off=Math.round(Math.abs(pos-target)/1.6);sum+=off;
+ g('msg').textContent=off===0?'Perfekt! Auf den Frame genau.':off===1?'Ein Frame daneben. Das merkt niemand.':off<5?`${off} Frames daneben. Geht noch als Stil durch.`:`${off} Frames daneben. Harter Cut!`;
+ g('trk').animate([{transform:'scaleY(1.09)'},{transform:'none'}],{duration:320,easing:'ease-out'});info();
+ setTimeout(()=>{if(round<8)return start();run=false;const neu=best===null||sum<best;if(neu){best=sum;try{localStorage.setItem('kv-best',sum)}catch{}}
+  g('msg').textContent=`Insgesamt ${sum} Frames daneben. `+(sum<=6?'Cutter-Legende. Melde dich, wir sollten zusammenarbeiten.':sum<=16?'Sehr sauber geschnitten.':sum<=35?'Solide. Mit etwas Übung wird es fliessend.':'Am besten überlässt du den Schnitt mir.')+(neu?' Neuer Bestwert!':'');g('cut').textContent='Nochmals';info()},950)};
+g('cut').addEventListener('pointerdown',e=>{e.preventDefault();press()});g('trk').addEventListener('pointerdown',press);
+g('cut').addEventListener('click',e=>{if(e.detail===0)press()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('a,button,dialog')){e.preventDefault();if(!e.repeat)press()}});info()
+}</script>
+</main>
+
+
+<script>window.SEITE='spiel'</script>
+<script src="skript.js"></script>
+</body>
+</html>

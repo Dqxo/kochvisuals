@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – KochVisuals</title>
+<meta name="description" content="Projekt anfragen bei KochVisuals, Nico Koch, Aargau.">
+<meta name="theme-color" content="#040822">
+<link rel="icon" href="bilder/logo.svg" type="image/svg+xml">
+<link rel="preload" href="schriften/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>{const h=document.documentElement.classList;let k=1;try{k=localStorage.getItem('kv-klar')!=='false'}catch{}if(k)h.add('klar','ruhig');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.add('ruhig','still');
+try{if(!h.contains('still')&&!sessionStorage.getItem('kv-da')&&'kontakt'!=='spiel')h.add('laden')}catch{}}
+try{const n=sessionStorage.getItem('kv-go');if(n!==null){sessionStorage.removeItem('kv-go');if(!document.documentElement.classList.contains('ruhig'))document.documentElement.classList.add('covered')}}catch{}</script>
+</head>
+<body>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="ld" id="ld"><div class="ld-in"><div class="ld-t" aria-hidden="true"><p>Licht an.</p><p>Kamera läuft.</p><p>Jetzt fehlt nur noch …</p></div><div class="ld-bar"><i></i></div><div class="ld-z" aria-hidden="true">0 %</div><div class="ld-du" aria-hidden="true">du.</div><div class="ld-b"><button id="ldklar">Lieber ruhig und gross? Zur klaren Ansicht</button><button id="ldskip">Überspringen</button></div></div></div>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header id="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="lg" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#17e2ff"/><stop offset=".5" stop-color="#1767ff"/><stop offset="1" stop-color="#6b2be6"/></linearGradient></defs><path fill="url(#lg)" d="M84 8A74 74 0 1 0 88 156L53 82 88 11Q89 8 84 8ZM123 55 142 47Q145 47 146 50A74 74 0 0 1 104 152Q102 153 101 151L89 126 118 59Q119 56 123 55Z"/></svg>KochVisuals</a>
+  <a href="index.html#referenzen">Referenzen</a><a href="leistungen.html">Leistungen</a><a href="ueber-mich.html">Über mich</a><div class="modus" role="group" aria-label="Ansicht wählen"><button type="button" data-m="klar"><b>Klar</b></button><a href="karte.html"><b>Karte</b></a><button type="button" data-m="wild"><b>Wild</b></button></div><a class="pill" href="kontakt.html" aria-current="page"><span>Kontakt</span></a>
+  <button class="menu-btn" id="menuauf" aria-expanded="false" aria-controls="menu"><span>Menü</span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Menü"><button id="menuzu">Schliessen</button><a href="index.html">Start</a><a href="karte.html">Karte</a><a href="index.html#referenzen">Referenzen</a><a href="leistungen.html">Leistungen</a><a href="ueber-mich.html">Über mich</a><a href="kontakt.html">Kontakt</a></nav>
+<main id="inhalt">
+<section class="contact page" id="kontakt" data-dark>
+  <div class="top"><h1>Erzähl mir, was du vorhast.</h1></div>
+  <div class="cgrid"><div class="direct"><p>Du hast eine konkrete Idee oder möchtest erst Möglichkeiten besprechen? Schreib mir oder ruf an.</p><a href="mailto:nico@kochvisuals.ch">nico@kochvisuals.ch</a><a href="tel:+41763866670">076 386 66 70</a></div>
+  <form id="form">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Unternehmen<input name="firma" autocomplete="organization"></label>
+      <label class="full">Worum geht es?<select name="thema" id="thema"><option>Reels und Social Media</option><option>Webseite und Hosting</option><option>Unternehmens- oder Imagevideo</option><option>Immobilienvideo</option><option>Schnitt und Nachbearbeitung</option><option>Kennenlernvideo</option><option>Etwas anderes</option></select></label>
+      <label class="full">Dein Vorhaben<textarea name="text" required></textarea></label>
+      <button class="btn full">E-Mail öffnen</button>
+    </form></div>
+</section>
+</main>
+<footer class="foot" data-dark><span>© 2026 KochVisuals, Nico Koch</span><a href="ablauf.html">Ablauf und Fragen</a><a href="idee.html">Videoidee</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+
+<script>window.SEITE='kontakt'</script>
+<script src="skript.js"></script>
+</body>
+</html>

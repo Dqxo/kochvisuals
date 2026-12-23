@@ -1,0 +1,5 @@
+Offizielle Logos der Plattformen (SVG oder PNG) hier ablegen, zum Beispiel instagram.svg.
+Dann in skript.js ganz oben bei LOGOS eintragen:
+const LOGOS = {Instagram:'logos/instagram.svg', TikTok:'logos/tiktok.svg'};
+Namen genau so schreiben: Instagram, TikTok, Facebook, YouTube, Snapchat, Pinterest, LinkedIn, WhatsApp, Threads, X
+Logos von den offiziellen Marken-Seiten laden und deren Regeln beachten.
